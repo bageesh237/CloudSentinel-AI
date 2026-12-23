@@ -1,0 +1,5 @@
+aws_region = "us-east-1"
+project_name = "cloudsentinel-ai"
+lambda_package_path = "lambda.zip"
+enable_api_gateway = false
+api_allowed_origins = ["http://localhost:3000"]

@@ -1,0 +1,8 @@
+import type { ReactNode } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { Card } from "@/components/ui/card";
+
+export default function MetricCard({ testId, label, value, sub, icon, tone = "cyan" }: { testId: string; label: string; value: string | number; sub: string; icon: ReactNode; tone?: "cyan" | "rose" | "amber" | "purple" | "emerald" }) {
+  const tones = { cyan: "text-cyan-300 bg-cyan-400/10 border-cyan-400/20", rose: "text-rose-300 bg-rose-400/10 border-rose-400/20", amber: "text-amber-300 bg-amber-400/10 border-amber-400/20", purple: "text-purple-300 bg-purple-400/10 border-purple-400/20", emerald: "text-emerald-300 bg-emerald-400/10 border-emerald-400/20" };
+  return <Card className="border-white/10 bg-[#0c1322] p-5 transition-colors duration-150 hover:border-white/20" data-testid={testId}><div className="flex items-start justify-between gap-3"><div><div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">{label}</div><div className="mt-3 font-mono text-2xl font-semibold tabular-nums text-slate-100">{value}</div><div className="mt-1 text-xs text-slate-500">{sub}</div></div><div className={`flex size-9 items-center justify-center rounded-lg border ${tones[tone]}`}>{icon}</div></div><div className="mt-4 flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-slate-600"><ArrowUpRight className="size-3" /> telemetry snapshot</div></Card>;
+}

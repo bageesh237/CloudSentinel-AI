@@ -1,0 +1,2 @@
+import { defineConfig, devices } from "@playwright/test";
+export default defineConfig({testDir:"./e2e",timeout:60000,fullyParallel:false,workers:1,retries:0,reporter:[["list"],["json",{outputFile:"test-results/results.json"}]],use:{baseURL:"http://localhost:3000",headless:true,screenshot:"on",trace:"on-first-retry"},projects:[{name:"desktop-chromium",use:{...devices["Desktop Chrome"]}},{name:"mobile-chromium",use:{...devices["iPhone 13"]}}]});

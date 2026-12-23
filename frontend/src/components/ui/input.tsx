@@ -1,0 +1,1 @@
+import type { InputHTMLAttributes } from "react"; export function Input({className="",...props}:InputHTMLAttributes<HTMLInputElement>){return <input className={`rounded-lg border border-white/15 bg-[#080d19] px-3 py-2 text-sm text-slate-100 outline-none focus:border-cyan-400 ${className}`} {...props}/>}

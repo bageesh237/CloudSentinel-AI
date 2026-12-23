@@ -1,0 +1,2 @@
+resource "aws_lambda_function" "processor" { function_name = "${var.project_name}-incident-processor"; role = aws_iam_role.processor.arn; runtime = "python3.12"; handler = "processor.handler"; filename = var.lambda_package_path; source_code_hash = filebase64sha256(var.lambda_package_path); timeout = 30 }
+resource "aws_cloudwatch_log_group" "processor" { name = "/aws/lambda/${aws_lambda_function.processor.function_name}"; retention_in_days = 30 }

@@ -1,0 +1,3 @@
+import type { HTMLAttributes } from "react";
+type Props = HTMLAttributes<HTMLSpanElement> & { variant?: "default" | "secondary" | "destructive" | "outline" };
+export function Badge({ className = "", variant = "default", ...props }: Props) { const tone = variant === "outline" ? "border-white/15 bg-transparent" : variant === "destructive" ? "border-rose-500/30 bg-rose-500/10 text-rose-300" : variant === "secondary" ? "border-white/10 bg-white/5 text-slate-300" : "border-cyan-400/20 bg-cyan-400/10 text-cyan-200"; return <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs ${tone} ${className}`} {...props} />; }

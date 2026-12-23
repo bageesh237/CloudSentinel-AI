@@ -1,0 +1,7 @@
+import { createContext, useContext, useState, type ReactNode, type HTMLAttributes, type ButtonHTMLAttributes } from "react";
+const C=createContext<{open:boolean;setOpen:(v:boolean)=>void}|null>(null);
+export function DropdownMenu({children}:{children:ReactNode}){const [open,setOpen]=useState(false);return <C.Provider value={{open,setOpen}}><div className="relative inline-block">{children}</div></C.Provider>}
+export function DropdownMenuTrigger({children,...props}:ButtonHTMLAttributes<HTMLButtonElement>){const c=useContext(C);return <button type="button" aria-haspopup="menu" aria-expanded={c?.open??false} onClick={()=>c?.setOpen(!c.open)} {...props}>{children}</button>}
+export function DropdownMenuContent({children,className="",...props}:HTMLAttributes<HTMLDivElement>){const c=useContext(C);return c?.open?<div role="menu" className={`absolute right-0 z-50 mt-2 min-w-40 rounded-lg border border-white/10 bg-[#0d1627] p-1 shadow-xl ${className}`} {...props}>{children}</div>:null}
+export function DropdownMenuItem({children,onSelect,className="",...props}:HTMLAttributes<HTMLDivElement>&{onSelect?:()=>void}){const c=useContext(C);return <div role="menuitem" tabIndex={0} onClick={()=>{onSelect?.();c?.setOpen(false)}} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){onSelect?.();c?.setOpen(false)}}} className={`cursor-pointer rounded px-2 py-2 text-sm text-slate-300 hover:bg-white/10 ${className}`} {...props}>{children}</div>}
+export function DropdownMenuSeparator(){return <div className="my-1 h-px bg-white/10"/>}
